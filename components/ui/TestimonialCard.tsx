@@ -36,7 +36,7 @@ export default function TestimonialCard({ testimonial, index }: TestimonialCardP
         {testimonial.text.split('\n\n').map((para, i, arr) => (
           <p
             key={i}
-            className="text-sm leading-relaxed text-gray-700 dark:text-portfolio-text/80"
+            className={`text-sm leading-relaxed text-gray-700 dark:text-portfolio-text/80 ${i === 0 ? 'pr-12' : ''}`}
           >
             {i === 0 && <>&ldquo;</>}{para}{i === arr.length - 1 && <>&rdquo;</>}
           </p>
