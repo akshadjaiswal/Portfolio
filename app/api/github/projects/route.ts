@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { fetchAllProjects, fetchProjectBySlug } from '@/lib/services/github';
 import { GITHUB_PROJECT_REPOS, FALLBACK_PROJECTS } from '@/lib/data/projects';
+import { withFreshBuild } from '@/lib/utils/project';
 
 export const runtime = 'nodejs';
 
@@ -22,7 +23,7 @@ export async function GET(request: NextRequest) {
         // Try finding in fallback data
         const fallbackProject = FALLBACK_PROJECTS.find(p => p.slug === slug);
         if (fallbackProject) {
-          return NextResponse.json(fallbackProject, { headers: CACHE_HEADERS });
+          return NextResponse.json(withFreshBuild(fallbackProject), { headers: CACHE_HEADERS });
         }
         return NextResponse.json(
           { error: 'Project not found' },
@@ -30,7 +31,7 @@ export async function GET(request: NextRequest) {
         );
       }
 
-      return NextResponse.json(project, { headers: CACHE_HEADERS });
+      return NextResponse.json(withFreshBuild(project), { headers: CACHE_HEADERS });
     }
 
     // Fetch all projects
@@ -39,7 +40,7 @@ export async function GET(request: NextRequest) {
     // If GitHub API completely failed, use fallback
     if (projects.length === 0) {
       console.warn('API: Using fallback project data');
-      return NextResponse.json(FALLBACK_PROJECTS, { headers: CACHE_HEADERS });
+      return NextResponse.json(FALLBACK_PROJECTS.map(withFreshBuild), { headers: CACHE_HEADERS });
     }
 
     // Merge in manual-only projects (e.g. private repos not in GITHUB_PROJECT_REPOS)
@@ -48,11 +49,11 @@ export async function GET(request: NextRequest) {
     const allProjects = [...projects, ...manualProjects]
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
-    return NextResponse.json(allProjects, { headers: CACHE_HEADERS });
+    return NextResponse.json(allProjects.map(withFreshBuild), { headers: CACHE_HEADERS });
   } catch (error) {
     console.error('API Error fetching projects:', error);
 
     // Return fallback data on error
-    return NextResponse.json(FALLBACK_PROJECTS, { headers: CACHE_HEADERS });
+    return NextResponse.json(FALLBACK_PROJECTS.map(withFreshBuild), { headers: CACHE_HEADERS });
   }
 }

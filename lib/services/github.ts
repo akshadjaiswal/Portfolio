@@ -1,7 +1,7 @@
 import { Project } from '@/lib/types';
 import { GITHUB_PROJECT_REPOS, FALLBACK_PROJECTS } from '@/lib/data/projects';
 
-// Cache GitHub responses for 1 hour (Next data cache) — avoids refetching every repo + README per visit
+// Cache GitHub responses for 1 hour (Next data cache): avoids refetching every repo + README per visit
 const GITHUB_REVALIDATE_SECONDS = 3600;
 
 interface GitHubRepo {
@@ -331,12 +331,15 @@ export async function transformGitHubRepoToProject(
 
   // Use GitHub repo description as tagline, README content as description
   // This avoids duplication
-  const tagline = repo.description || readmeDescription.slice(0, 60);
-  const description = repo.description ? readmeDescription : 'A project built with modern web technologies.';
+  // House style: no em dashes in displayed text (READMEs often use them)
+  const noEmDash = (t: string) => t.replace(/\s*\u2014\s*/g, ', ');
+  const tagline = noEmDash(repo.description || readmeDescription.slice(0, 60));
+  const description = repo.description ? noEmDash(readmeDescription) : 'A project built with modern web technologies.';
 
-  // Curation flags come from project data, not hardcoded repo names
+  // Pinned projects (freshBuild: true in FALLBACK_PROJECTS) are always featured.
+  // The "Fresh Build" badge itself is time-based: see lib/utils/project.ts
   const meta = FALLBACK_PROJECTS.find((p) => p.slug === generateSlug(repo.name));
-  const freshBuild = !!meta?.freshBuild;
+  const pinned = !!meta?.freshBuild;
 
   return {
     id: repo.id.toString(),
@@ -350,7 +353,7 @@ export async function transformGitHubRepoToProject(
     category: 'Web Development',
     liveUrl: deploymentUrl || undefined,
     githubUrl: repo.html_url,
-    featured: freshBuild || repo.stargazers_count > 0,
+    featured: pinned || repo.stargazers_count > 0,
     createdAt: repo.created_at,
     images: [thumbnail],
 
@@ -361,7 +364,6 @@ export async function transformGitHubRepoToProject(
     lastUpdated: repo.updated_at,
     autoFetched: true,
     repositoryUrl: repo.html_url,
-    freshBuild,
   };
 }
 

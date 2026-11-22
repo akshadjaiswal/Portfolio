@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
-import { Sparkles, Star, GitFork } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { Project } from '@/lib/types';
 import { ANIMATION_CONFIG } from '@/lib/constants';
 import ProjectBadge from './ProjectBadge';
@@ -19,6 +19,10 @@ const MAX_TILT = 7;
 
 export default function ProjectCard({ project, variant = 'default' }: ProjectCardProps) {
   const isFeatured = variant === 'featured';
+  // Many READMEs open with the same sentence as the repo description: don't show it twice
+  const norm = (t?: string) => (t ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const repeatsTagline =
+    !!project.tagline && norm(project.description).startsWith(norm(project.tagline).slice(0, 40));
   const [imgError, setImgError] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const cardRef = useRef<HTMLDivElement>(null);
@@ -102,9 +106,11 @@ export default function ProjectCard({ project, variant = 'default' }: ProjectCar
             {project.title}
           </h3>
         </Link>
-        <p className="text-xs text-portfolio-muted mb-3">
-          {project.tagline}
-        </p>
+        {!repeatsTagline && project.tagline && (
+          <p className="text-xs text-portfolio-muted mb-3">
+            {project.tagline}
+          </p>
+        )}
         <p className={`text-sm text-portfolio-light-text dark:text-portfolio-text mb-3 leading-relaxed ${isFeatured ? 'line-clamp-3' : 'line-clamp-2'}`}>
           {project.description}
         </p>
@@ -135,28 +141,6 @@ export default function ProjectCard({ project, variant = 'default' }: ProjectCar
           )}
         </div>
 
-        {/* GitHub Stats */}
-        {(isFeatured || project.githubStats || project.githubStars !== undefined) && (
-          <div className="flex items-center gap-4 text-sm text-portfolio-muted pt-3 border-t border-portfolio-light-border dark:border-portfolio-border">
-            {(project.githubStats?.stars || project.githubStars !== undefined) && (
-              <span className="flex items-center gap-1">
-                <Star className="w-4 h-4" />
-                {project.githubStats?.stars || project.githubStars || 0}
-              </span>
-            )}
-            {(project.githubStats?.forks || project.githubForks !== undefined) && (
-              <span className="flex items-center gap-1">
-                <GitFork className="w-4 h-4" />
-                {project.githubStats?.forks || project.githubForks || 0}
-              </span>
-            )}
-            {(project.githubStats?.language || project.primaryLanguage) && (
-              <span className="text-xs">
-                {project.githubStats?.language || project.primaryLanguage}
-              </span>
-            )}
-          </div>
-        )}
       </div>
     </motion.div>
   );
