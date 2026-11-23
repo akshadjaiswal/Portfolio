@@ -1,16 +1,16 @@
 import { SocialLink } from './types';
 
-// Canonical site URL — single source of truth for metadata, sitemap, robots, JSON-LD, OG
+// Canonical site URL: single source of truth for metadata, sitemap, robots, JSON-LD, OG
 export const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://akshad-work.vercel.app').replace(/\/$/, '');
 
 // Personal information
 export const PERSONAL_INFO = {
   name: 'Akshad Jaiswal',
-  tagline: 'Building things that work, and work well',
-  currentRole: 'Engineering Lead',
-  roles: ['Engineering Lead', 'Full-Stack Engineer', 'Software Developer', 'Product-Minded Builder'],
+  tagline: "Engineer turning people's headaches into shipped products",
+  currentRole: 'Software Engineer',
   location: 'India',
-  email: 'your.email@example.com', // Update with your email
+  email: '', // public contact email: footer shows an Email button when set
+  resumeUrl: '', // e.g. '/resume.pdf' in public/: hero shows a Resume button when set
   githubUsername: 'akshadjaiswal',
   calComLink: 'https://cal.com/akshad-jaiswal/15min',
   coverQuote: 'Ship small. Learn fast. Repeat.',
@@ -22,7 +22,7 @@ export const PERSONAL_INFO = {
     after: '.',
     tail: "That's the job, and I love it.",
   },
-  humanLine: 'Off the clock, I freelance with early-stage founders and build side projects to learn new stacks, lately scaling.',
+  humanLine: 'Off the clock, I freelance with early-stage founders and build side projects, lately obsessed with scaling.',
 };
 
 // Social links

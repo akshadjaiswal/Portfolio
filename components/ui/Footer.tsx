@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Calendar, MapPin } from 'lucide-react';
+import { CalendarDays, Mail, MapPin } from 'lucide-react';
 import Container from './Container';
 import SocialLinks from './SocialLinks';
 import { PERSONAL_INFO } from '@/lib/constants';
@@ -17,7 +17,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-portfolio-light-border dark:border-portfolio-border">
-      {/* Band 1 — CTA */}
+      {/* Band 1: CTA */}
       <div className="py-16 border-b border-portfolio-light-border dark:border-portfolio-border">
         <Container>
           <div className="flex flex-col items-center text-center gap-4">
@@ -25,26 +25,35 @@ export default function Footer() {
               Let&apos;s build something together.
             </h2>
             <p className="text-sm text-portfolio-muted max-w-sm">
-              Open to full-time roles, freelance, and interesting side projects.
+              Open to freelance work and interesting side projects.
             </p>
-            <motion.a
-              href={PERSONAL_INFO.calComLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileTap={{ scale: 0.98 }}
-              className="group inline-flex items-center gap-2 mt-2 px-6 py-3 rounded-lg font-medium transition-all duration-150 ease-out bg-portfolio-light-surface dark:bg-portfolio-surface border border-portfolio-light-border dark:border-black/50 text-portfolio-light-text dark:text-portfolio-text shadow-[0_4px_10px_-4px_rgba(15,23,42,0.15)] dark:shadow-[0_4px_10px_-4px_rgba(0,0,0,0.4)] hover:shadow-[0_2px_6px_-2px_rgba(15,23,42,0.1)] dark:hover:shadow-[0_2px_6px_-2px_rgba(0,0,0,0.5)] hover:translate-y-px active:translate-y-0.5"
-            >
-              <Calendar
-                size={18}
-                className="text-portfolio-light-accent dark:text-portfolio-silver"
-              />
-              <span>Schedule a Call</span>
-            </motion.a>
+            <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
+              {/* Same style + label as the hero CTA */}
+              <motion.a
+                href={PERSONAL_INFO.calComLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileTap={{ scale: 0.98 }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-portfolio-light-accent dark:bg-portfolio-silver text-white dark:text-portfolio-bg shadow-[0_4px_10px_-4px_rgba(0,0,0,0.35)] hover:translate-y-px active:translate-y-0.5 transition-transform"
+              >
+                <CalendarDays size={15} />
+                Book a call
+              </motion.a>
+              {PERSONAL_INFO.email && (
+                <a
+                  href={`mailto:${PERSONAL_INFO.email}`}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-portfolio-light-border dark:border-portfolio-border text-portfolio-light-text dark:text-portfolio-text hover:border-portfolio-light-accent dark:hover:border-portfolio-silver transition-colors"
+                >
+                  <Mail size={15} />
+                  Email me
+                </a>
+              )}
+            </div>
           </div>
         </Container>
       </div>
 
-      {/* Band 2 — Identity + nav + socials */}
+      {/* Band 2: Identity + nav + socials */}
       <div className="py-10 border-b border-portfolio-light-border dark:border-portfolio-border">
         <Container>
           <div className="flex flex-col items-center text-center md:flex-row md:items-start md:justify-between md:text-left gap-8">
@@ -79,7 +88,7 @@ export default function Footer() {
         </Container>
       </div>
 
-      {/* Band 3 — Copyright */}
+      {/* Band 3: Copyright */}
       <div className="py-5">
         <Container>
           <p className="text-center text-xs text-portfolio-muted flex items-center justify-center gap-2">
@@ -91,7 +100,7 @@ export default function Footer() {
               />
               <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-portfolio-accent-success" />
             </span>
-            Available for opportunities · © {currentYear} {PERSONAL_INFO.name}
+            Shipping daily · © {currentYear} {PERSONAL_INFO.name}
           </p>
         </Container>
       </div>

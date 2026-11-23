@@ -37,7 +37,7 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': `${baseUrl}/#website`,
       url: baseUrl,
-      name: `${PERSONAL_INFO.name} — Portfolio`,
+      name: `${PERSONAL_INFO.name} · Portfolio`,
       description: PERSONAL_INFO.tagline,
       author: { '@id': `${baseUrl}/#person` },
     },
@@ -160,7 +160,7 @@ export default function Home() {
         <Testimonials />
       </ErrorBoundary>
 
-      {/* Spotify Now Playing — ambient widget above footer */}
+      {/* Spotify Now Playing: ambient widget above footer */}
       <Container>
         <SpotifyNowPlaying />
       </Container>

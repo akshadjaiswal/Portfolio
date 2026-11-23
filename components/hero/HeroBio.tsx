@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
-import { CalendarDays, ArrowRight } from 'lucide-react';
+import { CalendarDays, ArrowRight, FileText } from 'lucide-react';
 import { PERSONAL_INFO, ANIMATION_CONFIG } from '@/lib/constants';
 import { EXPERIENCES } from '@/lib/data/experience';
 import type { GitHubActivity } from '@/app/api/github/activity/route';
@@ -140,6 +140,17 @@ export default function HeroBio() {
           <CalendarDays size={15} />
           Book a call
         </a>
+        {PERSONAL_INFO.resumeUrl && (
+          <a
+            href={PERSONAL_INFO.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-portfolio-light-border dark:border-portfolio-border text-portfolio-light-text dark:text-portfolio-text hover:border-portfolio-light-accent dark:hover:border-portfolio-silver transition-colors"
+          >
+            <FileText size={15} />
+            Resume
+          </a>
+        )}
         <Link
           href="/projects"
           className="group inline-flex items-center gap-1.5 px-1 sm:px-3 py-2 text-sm font-medium text-portfolio-light-text dark:text-portfolio-text hover:opacity-80 transition-opacity"

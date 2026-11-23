@@ -21,9 +21,9 @@ const spaceGrotesk = Space_Grotesk({
   variable: '--font-space-grotesk',
 })
 
-const SITE_TITLE = `${PERSONAL_INFO.name} — Engineer`
+const SITE_TITLE = `${PERSONAL_INFO.name} · Engineer`
 const SITE_DESCRIPTION =
-  "Engineer turning people's headaches into shipped products. Building AI products at Erlin AI — LLM agents, full-stack platforms, shipped daily."
+  "Engineer turning people's headaches into shipped products. Building AI products at Erlin AI: LLM agents, full-stack platforms, shipped daily."
 const OG_IMAGE = `/api/og?${new URLSearchParams({
   title: PERSONAL_INFO.name,
   description: "Engineer turning people's headaches into shipped products",

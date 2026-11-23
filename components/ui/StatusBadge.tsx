@@ -9,7 +9,7 @@ export default function StatusBadge() {
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-portfolio-accent-success" />
         </span>
       </TooltipTrigger>
-      <TooltipContent>Available for work</TooltipContent>
+      <TooltipContent>Open to freelance &amp; side projects</TooltipContent>
     </Tooltip>
   );
 }

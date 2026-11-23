@@ -1,6 +1,8 @@
 {
-  "name": "Akshad Jaiswal - Software Developer",
+  "name": "Akshad Jaiswal · Software Engineer",
   "short_name": "Akshad",
+  "description": "Engineer turning people's headaches into shipped products.",
+  "start_url": "/",
   "icons": [
     {
       "src": "/android-chrome-192x192.svg",

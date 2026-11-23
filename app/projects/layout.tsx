@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { PERSONAL_INFO, SITE_URL } from '@/lib/constants';
 
-const description = `Products ${PERSONAL_INFO.name} has built and shipped — AI tools, developer utilities and full-stack apps.`;
+const description = `Products ${PERSONAL_INFO.name} has built and shipped: AI tools, developer utilities and full-stack apps.`;
 const ogImage = `/api/og?${new URLSearchParams({ title: 'Projects', description })}`;
 
 // Note: openGraph/twitter objects replace (not merge with) the root layout's, so set them fully
