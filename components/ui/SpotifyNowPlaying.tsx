@@ -96,7 +96,7 @@ export default function SpotifyNowPlaying() {
             )}
           </div>
 
-          {/* Album name — desktop only */}
+          {/* Album name: desktop only */}
           <p className="hidden sm:block text-xs text-portfolio-muted truncate max-w-[160px] flex-shrink-0">
             {track.album}
           </p>

@@ -39,7 +39,7 @@ export async function GET(request: NextRequest) {
     const displayDesc = description.length > 120 ? description.substring(0, 117) + '...' : description
 
     // Fetch profile picture
-    // Trusted origin only — never derive fetch target from the request Host header in production
+    // Trusted origin only: never derive fetch target from the request Host header in production
     const origin = process.env.NODE_ENV === 'production' ? SITE_URL : new URL(request.url).origin
     const profileImageUrl = `${origin}/images/profile-pic.jpg`
     const profileImageData = await fetch(profileImageUrl).then((res) => res.arrayBuffer())

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-export const revalidate = 600; // 10 minutes — "today" should feel live, not hammer GitHub
+export const revalidate = 600; // 10 minutes: "today" should feel live, not hammer GitHub
 
 const USERNAME = process.env.NEXT_PUBLIC_GITHUB_USERNAME || 'akshadjaiswal';
 const TOKEN = process.env.GITHUB_TOKEN;

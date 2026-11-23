@@ -21,7 +21,7 @@ interface TechIconProps {
 
 const DRIFT = 6;
 
-// Named imports only — `import * as Si` pulled the entire Simple Icons set into the bundle.
+// Named imports only: `import * as Si` pulled the entire Simple Icons set into the bundle.
 // Add new icons here when adding to TECH_STACK.
 const ICONS: Record<string, IconType> = {
   SiReact, SiNextdotjs, SiTypescript, SiTailwindcss, SiFramer, SiGo, SiNodedotjs,

@@ -104,7 +104,7 @@
   border-radius: 4px;
 }
 
-/* Cursor spotlight — follows mouse via CSS vars set by CursorSpotlight.tsx */
+/* Cursor spotlight: follows mouse via CSS vars set by CursorSpotlight.tsx */
 .cursor-spotlight {
   background: radial-gradient(
     600px at var(--cursor-x, -600px) var(--cursor-y, -600px),

@@ -66,7 +66,7 @@ export default function ImageGallery({ images, projectTitle }: ImageGalleryProps
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedImage, galleryImages.length]);
 
-  // Don't render if no gallery images (after hooks — hooks must run unconditionally)
+  // Don't render if no gallery images (after hooks, since hooks must run unconditionally)
   if (galleryImages.length === 0) {
     return null;
   }

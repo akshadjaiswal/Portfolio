@@ -1,10 +1,8 @@
 # 👋 Hi, I'm Akshad Jaiswal
 
-**I ship meaningful things daily** 🙋🏻
+**I turn people's headaches into shipped products.** That's the job, and I love it. 🙋🏻
 
-**Full-stack engineer** who enjoys working end-to-end: product discovery, fast prototypes, scalable backends, and polished UX.
-
-Currently founding SDE at a startup while freelancing on the side. I juggle delivery speed, reliability and cost every day. My philosophy? **Keep things simple: ship small, learn fast, iterate with real user feedback.**
+**Software engineer** building AI products at [Erlin AI](https://erlin.ai), from LLM agents to the full-stack platform around them. Off the clock I freelance with early-stage founders and build side projects. My philosophy? **Ship small, learn fast, repeat.**
 
 ## What's This?
 
@@ -12,23 +10,23 @@ My personal portfolio built with Next.js. Projects auto-sync from GitHub because
 
 **Live:** [akshad-work.vercel.app](https://akshad-work.vercel.app) 
 
-## The Fun Stuff
+## What's Inside
 
-- Building things that actually work (and work well)
-- India-based, globally-minded
-- Believes good code is simple code
-- Cal.com evangelist (because async > meetings)
+- **Projects sync from GitHub**: README parsing for descriptions, live URLs and tech stack, cached for an hour
+- **Live "shipping" line**: today's and this week's GitHub contributions in the hero
+- **GitHub activity**: profile card, stats, language split and contribution calendar
+- **Spotify now playing**: what I'm listening to right now (or last)
+- **Per-project SEO**: own title, canonical URL and generated OG image for every project page
+- **Dark / light / system theme**, keyboard shortcuts (`h` home, `p` projects, `t` theme), reduced-motion support
 
 ## Tech Stack
 
-Built with the good stuff:
-
-- **Next.js 16** - App Router, because I like living on the edge
-- **TypeScript** - For when JavaScript gets too wild
-- **Tailwind CSS** - Utility-first is the way
-- **React Query** - Smart data fetching
-- **Framer Motion** - Smooth animations
-- **GitHub API** - Projects fetch themselves
+- **Next.js 16** (App Router) + **React 19** + **TypeScript**
+- **Tailwind CSS** + **Framer Motion**
+- **TanStack Query** for client data, **Zustand** for theme state
+- **next/og** for dynamic Open Graph images
+- **Vercel** hosting with Analytics + Speed Insights
+- Security headers (CSP, HSTS, frame protection) in `next.config.js`
 
 ## Quick Start
 
@@ -40,11 +38,16 @@ npm install
 
 # Set up environment
 cp .env.local.example .env.local
-# Add your GITHUB_TOKEN to .env.local
+# Add GITHUB_TOKEN (and Spotify keys if you want the widget)
 
 # Run locally
 npm run dev
 # Open http://localhost:3000
+
+# Checks
+npm run lint
+npx tsc --noEmit
+npm run build
 ```
 
 ## Make It Yours
@@ -52,7 +55,9 @@ npm run dev
 1. **Personal Info** - Edit `/lib/constants.ts` with your details
 2. **Projects** - Update repos list in `/lib/data/projects.ts` (or let GitHub API do it)
 3. **Experience** - Edit `/lib/data/experience.ts` with your work history
-4. **Styling** - Customize colors in `/app/globals.css`
+4. **Recommendations** - Edit `/lib/data/testimonials.ts`
+5. **Styling** - Colors in `tailwind.config.js` and `/app/globals.css`
+6. **New external host?** (script, image, embed) - add it to the CSP in `next.config.js`
 
 ## Connect
 

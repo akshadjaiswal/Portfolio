@@ -69,7 +69,7 @@ export default function ExperienceCard({ experience }: ExperienceCardProps) {
               ) : experience.company}
             </p>
 
-            {/* Role row — whole row toggles details (company link stays separate: no link-in-button) */}
+            {/* Role row: whole row toggles details (company link stays separate: no link-in-button) */}
             {(() => {
               const content = (
                 <>

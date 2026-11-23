@@ -15,7 +15,7 @@ const readline = require('readline');
 const CLIENT_ID     = process.env.SPOTIFY_CLIENT_ID;
 const CLIENT_SECRET = process.env.SPOTIFY_CLIENT_SECRET;
 // NOTE: the /api/spotify/callback helper page was removed (reflected-XSS risk). Spotify
-// still redirects here — the page 404s, but copy the full URL from the address bar.
+// still redirects here: the page 404s, but copy the full URL from the address bar.
 const REDIRECT_URI  = 'https://akshad-work.vercel.app/api/spotify/callback';
 
 if (!CLIENT_ID || !CLIENT_SECRET) {
@@ -40,7 +40,7 @@ const authUrl =
 console.log('\n=== Spotify Auth Setup ===\n');
 console.log('1. Open this URL in your browser:\n');
 console.log('   ' + authUrl);
-console.log('\n2. After authorizing, you will be redirected to localhost (which will fail to load — that is OK).');
+console.log('\n2. After authorizing, you will be redirected to localhost (which will fail to load, that is OK).');
 console.log('   Copy the full URL from the browser address bar.\n');
 
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });

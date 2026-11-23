@@ -74,7 +74,7 @@ export default function LearningRepoRow({ repo, index }: LearningRepoRowProps) {
         </div>
       </div>
 
-      {/* External link — absolute top-right on mobile */}
+      {/* External link: absolute top-right on mobile */}
       <a
         href={repo.url}
         target="_blank"
@@ -89,7 +89,7 @@ export default function LearningRepoRow({ repo, index }: LearningRepoRowProps) {
         />
       </a>
 
-      {/* === DESKTOP LAYOUT (hidden below sm) — original single-row === */}
+      {/* === DESKTOP LAYOUT (hidden below sm): original single-row === */}
       <a
         href={repo.url}
         target="_blank"

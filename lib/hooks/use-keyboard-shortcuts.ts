@@ -10,22 +10,18 @@ export function useKeyboardShortcuts() {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Ignore if user is typing in input
+      // Ignore while typing, and never hijack browser/OS combos (Cmd+P, Cmd+T, Ctrl+H…)
+      const target = e.target as HTMLElement | null;
       if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        target?.isContentEditable ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.altKey
       ) {
         return;
-      }
-
-      // Shortcuts with Ctrl/Cmd
-      if (e.ctrlKey || e.metaKey) {
-        switch (e.key) {
-          case 'k': // Search
-            e.preventDefault();
-            document.querySelector<HTMLInputElement>('input[type="text"]')?.focus();
-            break;
-        }
       }
 
       // Simple key shortcuts

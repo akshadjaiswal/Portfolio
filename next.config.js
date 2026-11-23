@@ -1,6 +1,6 @@
 const isDev = process.env.NODE_ENV !== 'production'
 
-// Static CSP (no nonces — nonces would force every page to render dynamically).
+// Static CSP (no nonces: nonces would force every page to render dynamically).
 // 'unsafe-inline' scripts are required for the theme FOUC script, JSON-LD and Next's inline RSC payload.
 const csp = [
   "default-src 'self'",
@@ -33,7 +33,7 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     formats: ['image/webp', 'image/avif'],
-    minimumCacheTTL: 60 * 60 * 24, // 1 day — fewer optimizer runs
+    minimumCacheTTL: 60 * 60 * 24, // 1 day: fewer optimizer runs
     remotePatterns: [
       { protocol: 'https', hostname: 'github.com' },
       { protocol: 'https', hostname: 'avatars.githubusercontent.com' },

@@ -20,7 +20,7 @@ export default function ProfileHeader() {
     <div className="relative bg-portfolio-light-bg dark:bg-portfolio-bg">
       <div className="max-w-portfolio mx-auto">
 
-        {/* Cover image — full bleed, no rounded corners */}
+        {/* Cover image: full bleed, no rounded corners */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -28,7 +28,7 @@ export default function ProfileHeader() {
           className="relative h-[220px] sm:h-[280px] w-full overflow-hidden bg-gradient-to-br from-gray-900 via-gray-800 to-black"
         >
           <Image
-            src="/mountains%20%F0%9F%8C%84%F0%9F%AB%B6%F0%9F%8F%BB.jpeg"
+            src="/cover.jpeg"
             alt="Cover"
             fill
             className="object-cover"
@@ -50,7 +50,7 @@ export default function ProfileHeader() {
         {/* Content below cover */}
         <div className="px-4 sm:px-6">
 
-          {/* Profile pic — left-aligned, overlaps cover */}
+          {/* Profile pic: left-aligned, overlaps cover */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -122,7 +122,7 @@ export default function ProfileHeader() {
             </Tooltip.Provider>
           </motion.div>
 
-          {/* Bio — lead line, companies, human line, live status, CTAs */}
+          {/* Bio: lead line, companies, human line, live status, CTAs */}
           <HeroBio />
         </div>
 

@@ -97,7 +97,7 @@ export default function CompanyExperienceGroup({ experience }: CompanyExperience
 
             return (
               <div key={pos.id} className="space-y-0">
-                {/* Position row — whole row toggles details */}
+                {/* Position row: whole row toggles details */}
                 {(() => {
                   const expandable = !!(pos.achievements?.length || pos.description);
                   const panelId = `${pos.id}-details`;
