@@ -63,7 +63,9 @@ npm run build
 
 - **GitHub:** [@akshadjaiswal](https://github.com/akshadjaiswal)
 - **LinkedIn:** [akshadsantoshjaiswal](https://linkedin.com/in/akshadsantoshjaiswal)
+<!-- X account deactivated (Dec 2026)
 - **Twitter/X:** [@akshad_999](https://x.com/akshad_999)
+-->
 - **Cal.com:** [Book a call](https://cal.com/akshad-jaiswal/15min)
 
 

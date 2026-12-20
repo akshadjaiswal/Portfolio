@@ -39,12 +39,13 @@ export const SOCIAL_LINKS: SocialLink[] = [
     username: 'akshadsantoshjaiswal',
     icon: 'Linkedin'
   },
-  {
-    platform: 'X',
-    url: 'https://x.com/akshad_999',
-    username: '@akshad_999',
-    icon: 'Twitter'
-  }
+  // X account deactivated (Dec 2026): uncomment to show the X link again
+  // {
+  //   platform: 'X',
+  //   url: 'https://x.com/akshad_999',
+  //   username: '@akshad_999',
+  //   icon: 'Twitter'
+  // }
 ];
 
 // Animation configuration
